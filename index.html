@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAV Simulation Pro</title>
+    <!-- Modern Font for HUD -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <div id="app"></div>
+    
+    <div id="hud-overlay">
+      <!-- Top Bar -->
+      <div class="hud-top-bar">
+        <div class="hud-group">
+            <div class="label">SYSTEM</div>
+            <div class="value status-ok">ONLINE</div>
+        </div>
+        <div class="hud-center-title">UAV-SIM-PRO // <span id="mission-time">00:00:00</span></div>
+        <div class="hud-group">
+            <div class="label">BATTERY</div>
+            <div class="value">98%</div>
+        </div>
+      </div>
+
+      <!-- Left Panel: Altitude -->
+      <div class="hud-panel left-panel">
+          <div class="hud-metric">
+              <div class="metric-label">ALT (FT)</div>
+              <div class="metric-value-large" id="hud-alt">0</div>
+              <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="hud-alt-bar" style="height: 0%"></div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Center Reticle -->
+      <div class="hud-reticle">
+          <svg viewBox="0 0 100 100" class="reticle-svg">
+              <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.5"/>
+              <line x1="0" y1="50" x2="30" y2="50" stroke="currentColor" stroke-width="1"/>
+              <line x1="70" y1="50" x2="100" y2="50" stroke="currentColor" stroke-width="1"/>
+              <line x1="50" y1="0" x2="50" y2="30" stroke="currentColor" stroke-width="1"/>
+              <line x1="50" y1="70" x2="50" y2="100" stroke="currentColor" stroke-width="1"/>
+              <rect x="49" y="49" width="2" height="2" fill="currentColor"/>
+          </svg>
+      </div>
+
+      <!-- Right Panel: Speed -->
+      <div class="hud-panel right-panel">
+          <div class="hud-metric">
+              <div class="metric-label">SPD (KTS)</div>
+              <div class="metric-value-large" id="hud-speed">0</div>
+              <div class="metric-bar-container">
+                  <div class="metric-bar-fill" id="hud-speed-bar" style="height: 0%"></div>
+              </div>
+          </div>
+      </div>
+
+      <!-- Bottom Panel: System Stats -->
+      <div class="hud-bottom-bar" id="status-data">
+        <div class="stat-row">
+            <span class="stat-label">LINK:</span> <span class="stat-value">ESTABLISHED</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">LAT:</span> <span class="stat-value">34.0522 N</span>
+        </div>
+        <div class="stat-row">
+             <span class="stat-label">LON:</span> <span class="stat-value">118.2437 W</span>
+        </div>
+      </div>
+    </div>
+    
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
